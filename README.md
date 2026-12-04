@@ -8,7 +8,7 @@ The GitHub Actions workflow `.github/workflows/generate-customer-order-files.yml
 - `customers_orders.xlsx` — Customers and Orders worksheets.
 - `customers_orders.xml` — well-formed CustomerOrders XML.
 
-The workflow generates and validates only the latest Excel and XML files, publishes them under `generated-files/`, and uploads the `customer-order-files` artifact (retained for 7 days). No timestamped archive copies are created. Generated-file commits are ignored by the workflow's push trigger, so they do not create a workflow loop.
+The generator creates a fresh dataset on every run: 12 newly identified customers and 20 newly identified orders, with randomized names, cities, phone numbers, order dates, statuses and amounts. Each run uses a UUID-based run ID, so customer IDs, order IDs and generated email addresses are unique across runs. The workflow validates the XML structure and uniqueness before publishing. It keeps the stable `customers_orders.xlsx` and `customers_orders.xml` filenames for the existing Windows sync and MuleSoft listener, and also creates immutable timestamped snapshots under `generated-files/archive/`. The generator retains up to 48 snapshots in its output directory when run persistently. Each GitHub Actions run uploads its own latest files and timestamped snapshot as an artifact retained for 7 days. Only the two stable latest files are committed, avoiding unbounded repository growth. Generated-file commits are ignored by the workflow's push trigger, so they do not create a workflow loop.
 
 ## Automatically save generated files to your Windows PC
 
@@ -50,7 +50,7 @@ The optional Mule flow writes successful receipts to output `processed\`, failed
 - `.github/workflows/generate-customer-order-files.yml`: cloud generation and publishing.
 - `install_local_sync.bat`: one-time Windows sync installer.
 - `scripts/sync_generated_files.ps1`: two-minute cloud-to-PC sync task.
-- `generator/generate_all.py`: creates the XLSX and XML files.
+- `generator/generate_all.py`: creates fresh randomized XLSX and XML data on every run, plus timestamped run snapshots.
 - `database/schema.sql`: MySQL schema.
 - `mule-app/pom.xml`: Mule Maven application.
 
