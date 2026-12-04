@@ -45,14 +45,14 @@ jobs:
         run: |
           test -s generated-files/customers_orders.xlsx
           test -s generated-files/customers_orders.xml
-          python -c "import xml.etree.ElementTree as ET; ET.parse('generated-files/customers_orders.xml'); print('XML is valid')"
+          python -c "import xml.etree.ElementTree as ET; r=ET.parse('generated-files/customers_orders.xml').getroot(); cs=r.find('Customers').findall('Customer'); orders=r.find('Orders').findall('Order'); assert len(cs)>0 and len(orders)>0; assert len({x.findtext('customerId') for x in cs})==len(cs); assert len({x.findtext('email') for x in cs})==len(cs); assert len({x.findtext('orderId') for x in orders})==len(orders); assert {x.findtext('customerId') for x in orders}<={x.findtext('customerId') for x in cs}; print('Unique customer and order data validated')"
           file generated-files/customers_orders.xlsx generated-files/customers_orders.xml
 
       - name: Publish latest files for local sync
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: publish latest customer and order files"
-          file_pattern: generated-files/
+          file_pattern: generated-files/customers_orders.xlsx,generated-files/customers_orders.xml
 
       - name: Upload generated Excel and XML files
         uses: actions/upload-artifact@v4
@@ -61,5 +61,7 @@ jobs:
           path: |
             generated-files/customers_orders.xlsx
             generated-files/customers_orders.xml
+            generated-files/archive/*.xlsx
+            generated-files/archive/*.xml
           if-no-files-found: error
           retention-days: 7
