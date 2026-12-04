@@ -6,13 +6,25 @@ param(
 $ErrorActionPreference = 'Stop'
 $taskName = 'MuleSoftCustomerOrdersCloudSync'
 $inputFolder = 'C:\Users\91938\Desktop\mulesoft file processing input data'
+$outputFolder = 'C:\Users\91938\Desktop\mulesoft file processing output'
 $logFolder = Join-Path $env:LOCALAPPDATA 'MuleSoftCustomerOrders'
 $logFile = Join-Path $logFolder 'cloud-sync.log'
 $stateFile = Join-Path $logFolder 'last-synced-hashes.json'
 $baseUrl = 'https://raw.githubusercontent.com/Narsing-s/MuleSoft-Customer-Orders/main/generated-files'
 
-New-Item -ItemType Directory -Path $inputFolder -Force | Out-Null
-New-Item -ItemType Directory -Path $logFolder -Force | Out-Null
+# Create the lifecycle folders up front so they are visible before the first Mule run.
+# Creating folders is safe and does not move, overwrite, or delete any user files.
+@(
+    $inputFolder,
+    (Join-Path $inputFolder 'archive'),
+    (Join-Path $inputFolder 'pending'),
+    $outputFolder,
+    (Join-Path $outputFolder 'processed'),
+    (Join-Path $outputFolder 'failed'),
+    $logFolder
+) | ForEach-Object {
+    New-Item -ItemType Directory -Path $_ -Force | Out-Null
+}
 
 function Write-Log([string]$Message) {
     "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] $Message" |
