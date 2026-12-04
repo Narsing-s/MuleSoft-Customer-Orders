@@ -9,7 +9,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-INPUT_DIR = Path(os.getenv("MULE_INPUT_DIR", r"C:\\Users\\91938\\Desktop\\mulesoft file processing input data"))
+INPUT_DIR = Path(os.getenv("MULE_INPUT_DIR", r"C:\Users\91938\Desktop\mulesoft file processing input data"))
 ARCHIVE_DIR = INPUT_DIR / "archive"
 CUSTOMER_COUNT = int(os.getenv("CUSTOMER_COUNT", "12"))
 ORDER_COUNT = int(os.getenv("ORDER_COUNT", "20"))
