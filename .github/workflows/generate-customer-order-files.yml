@@ -49,10 +49,16 @@ jobs:
           file generated-files/customers_orders.xlsx generated-files/customers_orders.xml
 
       - name: Publish latest files for local sync
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: publish latest customer and order files"
-          file_pattern: generated-files/customers_orders.xlsx,generated-files/customers_orders.xml
+        run: |
+          git add -- generated-files/customers_orders.xlsx generated-files/customers_orders.xml
+          if git diff --cached --quiet; then
+            echo "Generated files are unchanged; no publish commit is needed."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: publish latest customer and order files"
+            git push
+          fi
 
       - name: Upload generated Excel and XML files
         uses: actions/upload-artifact@v4
