@@ -35,7 +35,7 @@ schtasks.exe /Delete /TN MuleSoftCustomerOrdersCloudSync /F
 
 ## Optional: process the files with MuleSoft and MySQL
 
-The Mule application polls only the top-level input folder every five seconds. For each XLSX/XML file it reads and validates the data, transforms it with DataWeave, and upserts customers and orders into MySQL. A file is moved to the input folder's `archive/` directory only after both database bulk operations and the success receipt write complete. If validation, transformation, database processing, or receipt writing fails, Mule writes a failure receipt under output `failed/` and moves the original input file into the input folder's `pending/` directory. The listener has no automatic archive post-action, so a failed file cannot be accidentally archived by the listener.
+The Mule application polls only the top-level input folder every five seconds. For each XLSX/XML file it reads and validates the data, transforms it with DataWeave, and upserts customers and orders into MySQL. A file is moved to the input folder's `archive/` directory only after both database bulk operations and the success receipt write complete. If validation, transformation, database processing, or receipt writing fails, Mule writes a failure receipt under output `failed/` and moves the original input file into the input folder's `pending/` directory. The File Listener's archive post-action runs only for successful processing; `applyPostActionWhenFailed="false"` prevents a failed file from being archived. The error handler explicitly moves failed files to `pending/` and propagates the error.
 
 1. Install Java 17, Anypoint Studio 7.21, Mule Runtime 4.9.x, and MySQL 8.
 2. Execute `database/schema.sql` in MySQL Workbench.
