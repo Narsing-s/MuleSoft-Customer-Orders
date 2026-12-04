@@ -16,13 +16,16 @@ GitHub-hosted runners cannot write directly to your PC's `C:\` drive. To copy th
 
 1. Open [install_local_sync.bat](https://raw.githubusercontent.com/Narsing-s/MuleSoft-Customer-Orders/main/install_local_sync.bat) and save it to your PC.
 2. Double-click `install_local_sync.bat`. Approve the normal Windows script prompt if shown.
-3. The installer creates a Windows Task Scheduler task named `MuleSoftCustomerOrdersCloudSync`, performs an initial sync, and checks GitHub every 2 minutes.
+3. The installer creates a Windows Task Scheduler task named `MuleSoftCustomerOrdersCloudSync`, performs an initial sync, and checks GitHub every **5 minutes**.
+4. The sync setup also creates the local `archive` and `pending` folders under the input folder, plus `processed` and `failed` under the output folder. They are created even before MuleSoft processes its first file.
 
-Only these two latest files are saved directly in the input folder:
+Each newly detected cloud version is saved as a timestamped pair directly in the input folder, for example:
 
-`C:\Users\91938\Desktop\mulesoft file processing input data\customers_orders.xlsx`
+`customers_orders_20261204_101500.xlsx`
 
-`C:\Users\91938\Desktop\mulesoft file processing input data\customers_orders.xml`
+`customers_orders_20261204_101500.xml`
+
+This preserves previous local versions and prevents a running Mule listener from having its input files silently overwritten. The cloud repository keeps the stable latest filenames at `generated-files/customers_orders.xlsx` and `generated-files/customers_orders.xml`.
 
 No GitHub token, Anypoint password, repository secret, paid service, or Python installation is needed for the sync task. The repository must be publicly readable for this credential-free raw-file sync method. The sync log is at `%LOCALAPPDATA%\MuleSoftCustomerOrders\cloud-sync.log`.
 
@@ -31,7 +34,7 @@ To remove the task, run:
 schtasks.exe /Delete /TN MuleSoftCustomerOrdersCloudSync /F
 ```
 
-**Timing:** cloud generation runs every 5 minutes (GitHub's minimum scheduled interval); the Windows task checks for the latest files every 2 minutes. If the PC is offline, GitHub continues generating files. When the PC reconnects and the user is logged in, the next successful sync downloads the latest Excel and XML pair. Intermediate versions generated while offline are not retained.
+**Timing:** cloud generation runs every 5 minutes (GitHub's minimum scheduled interval); the Windows task checks for the latest files every 5 minutes. If the PC is offline, GitHub continues generating files. When the PC reconnects and the user is logged in, the next successful sync downloads the latest Excel and XML pair. Intermediate versions generated while offline are not retained.
 
 ## Optional: process the files with MuleSoft and MySQL
 
@@ -49,7 +52,7 @@ The optional Mule flow writes successful receipts to output `processed\`, failed
 
 - `.github/workflows/generate-customer-order-files.yml`: cloud generation and publishing.
 - `install_local_sync.bat`: one-time Windows sync installer.
-- `scripts/sync_generated_files.ps1`: two-minute cloud-to-PC sync task.
+- `scripts/sync_generated_files.ps1`: five-minute cloud-to-PC sync task and local lifecycle-folder setup.
 - `generator/generate_all.py`: creates fresh randomized XLSX and XML data on every run, plus timestamped run snapshots.
 - `database/schema.sql`: MySQL schema.
 - `mule-app/pom.xml`: Mule Maven application.
