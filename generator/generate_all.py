@@ -139,8 +139,9 @@ def main():
 
     # Immutable run-specific files remain visible in generated-files.
     # Only MuleSoft success may move a source file into archive/.
-    run_xlsx = INPUT_DIR / f"customers_orders_{run_stamp}.xlsx"
-    run_xml = INPUT_DIR / f"customers_orders_{run_stamp}.xml"
+    pending_dir = INPUT_DIR / "pending"
+    run_xlsx = pending_dir / f"customers_orders_{run_stamp}.xlsx"
+    run_xml = pending_dir / f"customers_orders_{run_stamp}.xml"
     create_excel(run_xlsx, customers, orders, generated_at, run_id)
     create_xml(run_xml, customers, orders, generated_at, run_id)
 
