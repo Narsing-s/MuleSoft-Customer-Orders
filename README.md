@@ -8,7 +8,7 @@ The GitHub Actions workflow `.github/workflows/generate-customer-order-files.yml
 - `customers_orders.xlsx` — Customers and Orders worksheets.
 - `customers_orders.xml` — well-formed CustomerOrders XML.
 
-The generator creates a fresh dataset on every run: 12 newly identified customers and 20 newly identified orders, with randomized names, cities, phone numbers, order dates, statuses and amounts. Each run uses a UUID-based run ID, so customer IDs, order IDs and generated email addresses are unique across runs. The workflow validates the XML structure and uniqueness before publishing. It keeps the stable `customers_orders.xlsx` and `customers_orders.xml` filenames for the existing Windows sync and MuleSoft listener, and also creates immutable timestamped snapshots under `generated-files/archive/`. Every run now creates uniquely named XLSX/XML files directly under `generated-files/`, in addition to the two stable filenames required by the existing Windows sync. The workflow commits all generated files, so previous generated runs remain visible in the repository. New files are not placed in `archive/` by the generator. `generated-files/pending/` and `generated-files/archive/` are maintained as lifecycle folders. Generated-file commits are ignored by the workflow's push trigger, so they do not create a workflow loop.
+The generator creates a fresh dataset on every run: 12 newly identified customers and 20 newly identified orders, with randomized names, cities, phone numbers, order dates, statuses and amounts. Each run uses a UUID-based run ID, so customer IDs, order IDs and generated email addresses are unique across runs. The workflow validates the XML structure and uniqueness before publishing. It keeps the stable `customers_orders.xlsx` and `customers_orders.xml` filenames for the existing Windows sync and MuleSoft listener, and also creates immutable timestamped snapshots under `generated-files/archive/`. Every run creates stable latest aliases under `generated-files/` and uniquely named XLSX/XML files under `generated-files/pending/`. The workflow commits and uploads the complete `generated-files/` tree, so pending runs remain available in the repository and workflow artifacts. Only successfully processed files should be moved from pending to `generated-files/archive/`. Earlier generated snapshots that were previously stored in `archive/` have been preserved under `generated-files/legacy-generated-snapshots/` because their successful processing status could not be verified. Generated-file commits are ignored by the workflow's push trigger, so they do not create a workflow loop.
 
 ## Automatically save generated files to your Windows PC
 
@@ -55,7 +55,8 @@ The optional Mule flow writes successful receipts to output `processed\`, failed
 - `scripts/sync_generated_files.ps1`: five-minute cloud-to-PC sync task and local lifecycle-folder setup.
 - `generator/generate_all.py`: creates fresh randomized XLSX/XML files on every run, preserving each run as uniquely named files in `generated-files/` until processing succeeds.
 - `generated-files/pending/`: holding folder for generated files awaiting successful MuleSoft processing.
-- `generated-files/archive/`: archive for files confirmed successfully processed; historical contents are preserved.
+- `generated-files/archive/`: reserved for files confirmed successfully processed by MuleSoft.
+- `generated-files/legacy-generated-snapshots/`: preserves historical generated snapshots whose processing status is unknown.
 - `database/schema.sql`: MySQL schema.
 - `mule-app/pom.xml`: Mule Maven application.
 

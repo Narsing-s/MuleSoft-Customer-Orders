@@ -65,7 +65,6 @@ jobs:
         with:
           name: customer-order-files
           path: |
-            generated-files/*.xlsx
-            generated-files/*.xml
+            generated-files/
           if-no-files-found: error
           retention-days: 30
