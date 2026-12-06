@@ -124,29 +124,31 @@ def main():
 
     INPUT_DIR.mkdir(parents=True, exist_ok=True)
     ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+    (INPUT_DIR / "pending").mkdir(parents=True, exist_ok=True)
 
     run_id = uuid.uuid4().hex[:12].upper()
     generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     run_stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + "_" + run_id
     customers, orders = build_dataset(run_id)
 
-    # Stable filenames preserve the existing Windows sync and MuleSoft listener contract.
+    # Stable aliases remain for the existing Windows sync contract.
     latest_xlsx = INPUT_DIR / "customers_orders.xlsx"
     latest_xml = INPUT_DIR / "customers_orders.xml"
     create_excel(latest_xlsx, customers, orders, generated_at, run_id)
     create_xml(latest_xml, customers, orders, generated_at, run_id)
 
-    # Immutable, run-specific snapshots make every scheduled generation independently available.
-    archive_xlsx = ARCHIVE_DIR / f"customers_orders_{run_stamp}.xlsx"
-    archive_xml = ARCHIVE_DIR / f"customers_orders_{run_stamp}.xml"
-    create_excel(archive_xlsx, customers, orders, generated_at, run_id)
-    create_xml(archive_xml, customers, orders, generated_at, run_id)
-    prune_old_runs()
+    # Immutable run-specific files remain visible in generated-files.
+    # Only MuleSoft success may move a source file into archive/.
+    run_xlsx = INPUT_DIR / f"customers_orders_{run_stamp}.xlsx"
+    run_xml = INPUT_DIR / f"customers_orders_{run_stamp}.xml"
+    create_excel(run_xlsx, customers, orders, generated_at, run_id)
+    create_xml(run_xml, customers, orders, generated_at, run_id)
 
     print(
-        f"Generated run {run_id}: {len(customers)} unique customers and "
-        f"{len(orders)} unique orders. Latest files: {latest_xlsx}, {latest_xml}. "
-        f"Run snapshots: {archive_xlsx}, {archive_xml}"
+        f"Generated run {run_id}: {len(customers)} customers and {len(orders)} orders. "
+        f"Latest aliases: {latest_xlsx}, {latest_xml}. "
+        f"Immutable run files: {run_xlsx}, {run_xml}. "
+        "Files remain in generated-files until MuleSoft processing succeeds."
     )
 
 

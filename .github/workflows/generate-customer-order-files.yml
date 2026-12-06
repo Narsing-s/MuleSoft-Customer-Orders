@@ -50,7 +50,7 @@ jobs:
 
       - name: Publish latest files for local sync
         run: |
-          git add -- generated-files/customers_orders.xlsx generated-files/customers_orders.xml
+          git add -- generated-files/
           if git diff --cached --quiet; then
             echo "Generated files are unchanged; no publish commit is needed."
           else
@@ -65,9 +65,7 @@ jobs:
         with:
           name: customer-order-files
           path: |
-            generated-files/customers_orders.xlsx
-            generated-files/customers_orders.xml
-            generated-files/archive/*.xlsx
-            generated-files/archive/*.xml
+            generated-files/*.xlsx
+            generated-files/*.xml
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
