@@ -60,6 +60,20 @@ jobs:
             git push
           fi
 
+      - name: Deliver latest XML to CloudHub 2.0 (optional until configured)
+        if: ${{ secrets.MULE_INGEST_URL != '' && secrets.MULE_INGEST_TOKEN != '' }}
+        env:
+          MULE_INGEST_URL: ${{ secrets.MULE_INGEST_URL }}
+          MULE_INGEST_TOKEN: ${{ secrets.MULE_INGEST_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --retry 3 --retry-delay 5 \
+            --request POST \
+            --header "Content-Type: application/xml" \
+            --header "X-Ingest-Token: ${MULE_INGEST_TOKEN}" \
+            --data-binary "@generated-files/customers_orders.xml" \
+            "${MULE_INGEST_URL}"
+
       - name: Upload generated Excel and XML files
         uses: actions/upload-artifact@v4
         with:
