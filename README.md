@@ -67,3 +67,30 @@ The SQL statements target `MULE_CUSTOMER_ORDERS.PUBLIC.CUSTOMERS` and `MULE_CUST
 - Failure receipts: `C:\MuleData\output\failed`
 
 The File Listener polls; it is not an operating-system filesystem event hook. XLSX is supported; legacy XLS is not.
+
+
+## CloudHub 2.0 processing (PC-independent)
+
+The cloud ingestion path is separate from the existing Windows File Listener workflow:
+
+1. The cloud-only HTTP endpoint `POST /ingest/customer-orders` accepts the generated XML from GitHub Actions.
+2. The endpoint requires the `X-Ingest-Token` header and stages the XML in the CloudHub runtime's temporary input directory.
+3. The existing File Listener validates the staged XML and performs the same Snowflake MERGE processing. The Windows paths and local sync task remain the local fallback.
+4. GitHub Actions sends the XML only when both repository secrets `MULE_INGEST_URL` and `MULE_INGEST_TOKEN` exist. Set `MULE_INGEST_URL` to the full CloudHub public URL ending in `/ingest/customer-orders`.
+
+### CloudHub 2.0 deployment settings
+
+The Maven plugin now contains a CloudHub 2.0 deployment profile for the US Anypoint control plane, Sandbox, Java 17, one 0.1-vCore replica, and a target supplied at deploy time using `-Dcloudhub2.target=...`. The application name is supplied using `-Dcloudhub2.applicationName=...`.
+
+Configure these GitHub Actions secrets before deployment:
+
+- `ANYPOINT_CONNECTED_APP_CLIENT_ID`
+- `ANYPOINT_CONNECTED_APP_CLIENT_SECRET` (Connected App must have the Design Center Developer scope)
+- `SNOWFLAKE_JDBC_URL`
+- `SNOWFLAKE_USERNAME`
+- `SNOWFLAKE_PASSWORD`
+- `MULE_INGEST_TOKEN` (generate a long random value)
+
+After deployment, copy the CloudHub public URL and set `MULE_INGEST_URL` to that URL plus `/ingest/customer-orders`. Do not store credentials in repository files. The deployment target supplied by the user was `cloudhud-us-east-2`; confirm that exact spelling in Runtime Manager before deploying. CloudHub 2.0 availability and charges depend on the Anypoint organization subscription.
+
+**Important:** CloudHub 2.0 deployment still requires the app to be published to Exchange under the correct Anypoint business group. The repository's current Maven `groupId` is not assumed to be your Anypoint business group ID, so do not change it blindly. Obtain the Business Group ID and complete the Exchange publishing prerequisite before running the CloudHub deployment goal. The Maven deployment profile is prepared, but this repository change does not itself deploy into your Anypoint account.
