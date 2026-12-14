@@ -5,8 +5,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $taskName = 'MuleSoftCustomerOrdersCloudSync'
-$inputFolder = 'C:\Users\91938\Desktop\mulesoft file processing input data'
-$outputFolder = 'C:\Users\91938\Desktop\mulesoft file processing output'
+$inputFolder = 'C:\MuleData\input'
+$outputFolder = 'C:\MuleData\output'
 $logFolder = Join-Path $env:LOCALAPPDATA 'MuleSoftCustomerOrders'
 $logFile = Join-Path $logFolder 'cloud-sync.log'
 $stateFile = Join-Path $logFolder 'last-synced-hashes.json'
@@ -130,9 +130,23 @@ try {
         try { $previous = Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json } catch { $previous = $null }
     }
 
-    if ($previous -and $previous.xlsx -eq $xlsxHash -and $previous.xml -eq $xmlHash) {
-        Write-Log 'No new cloud file version. Existing local files were left untouched.'
-        Write-Host 'No new version found. All existing files were left untouched.'
+    # During a destination migration, the hash state may match even though the new
+    # input folder is empty. Skip only when this exact XLSX/XML pair already exists locally.
+    $matchingLocalPair = $false
+    $localXlsxFiles = Get-ChildItem -LiteralPath $inputFolder -Filter 'customers_orders_*.xlsx' -File -ErrorAction SilentlyContinue
+    foreach ($localXlsx in $localXlsxFiles) {
+        $localXml = Join-Path $inputFolder ($localXlsx.BaseName + '.xml')
+        if ((Test-Path -LiteralPath $localXml) -and
+            (Get-Sha256 $localXlsx.FullName) -eq $xlsxHash -and
+            (Get-Sha256 $localXml) -eq $xmlHash) {
+            $matchingLocalPair = $true
+            break
+        }
+    }
+
+    if ($previous -and $previous.xlsx -eq $xlsxHash -and $previous.xml -eq $xmlHash -and $matchingLocalPair) {
+        Write-Log 'No new cloud file version. Matching files already exist locally; existing files were left untouched.'
+        Write-Host 'No new version found. Existing matching files were left untouched.'
         exit 0
     }
 
