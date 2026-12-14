@@ -1,0 +1,46 @@
+name: MuleSoft application build validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mule-app/**"
+      - ".github/workflows/mule-build.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "mule-app/**"
+      - ".github/workflows/mule-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mule-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Validate and package Mule application
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          cache-dependency-path: mule-app/pom.xml
+
+      - name: Build Mule application
+        run: mvn --batch-mode --no-transfer-progress -f mule-app/pom.xml clean package
+
+      - name: Verify deployable Mule artifact
+        run: |
+          test -s mule-app/target/mule-customer-orders-file-processing-1.0.0-mule-application.jar
+          ls -lh mule-app/target/mule-customer-orders-file-processing-1.0.0-mule-application.jar
