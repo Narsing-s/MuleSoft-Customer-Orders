@@ -53,7 +53,7 @@
                         <file:write config-ref="Input_File_Config"
                                     path="#['cloud-' ++ (uuid() as String) ++ '.xml']"
                                     mode="CREATE_NEW"
-                                    doc:name="Stage cloud XML in Mule input folder"/>
+                                    createParentDirectories="true"/>
                         <set-variable variableName="httpStatus" value="202"/>
                         <set-payload value="#[{status: 'ACCEPTED', message: 'XML staged for Snowflake processing'}]"/>
                         <logger level="INFO" message="Accepted customer/order XML from GitHub Actions"/>
