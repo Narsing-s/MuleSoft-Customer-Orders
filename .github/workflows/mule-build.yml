@@ -44,3 +44,11 @@ jobs:
         run: |
           test -s mule-app/target/mule-customer-orders-file-processing-1.0.0-mule-application.jar
           ls -lh mule-app/target/mule-customer-orders-file-processing-1.0.0-mule-application.jar
+
+      - name: Upload CloudHub deployment package
+        uses: actions/upload-artifact@v4
+        with:
+          name: mule-customer-orders-cloudhub2
+          path: mule-app/target/mule-customer-orders-file-processing-1.0.0-mule-application.jar
+          if-no-files-found: error
+          retention-days: 30
