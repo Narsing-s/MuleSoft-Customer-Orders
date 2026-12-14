@@ -171,7 +171,7 @@ else
             </ee:transform>
 
             <!-- Snowflake MERGE statements make repeat imports idempotent for the generated business keys. -->
-            <try transactionalAction="ALWAYS">
+            <try transactionalAction="ALWAYS_BEGIN">
                 <db:bulk-update config-ref="Snowflake_Database_Config" doc:name="Merge customers into Snowflake">
                     <db:sql><![CDATA[
 MERGE INTO MULE_CUSTOMER_ORDERS.PUBLIC.CUSTOMERS AS target
@@ -197,7 +197,7 @@ WHEN NOT MATCHED THEN INSERT
 VALUES
     (source.CUSTOMER_ID, source.FIRST_NAME, source.LAST_NAME, source.EMAIL, source.PHONE, source.CITY, CURRENT_TIMESTAMP(), CURRENT_TIMESTAMP())
                     ]]></db:sql>
-                    <db:input-parameters><![CDATA[#[vars.normalized.customers]]]></db:input-parameters>
+                    <db:bulk-input-parameters><![CDATA[#[vars.normalized.customers]]]></db:bulk-input-parameters>
                 </db:bulk-update>
 
                 <db:bulk-update config-ref="Snowflake_Database_Config" doc:name="Merge orders into Snowflake">
@@ -223,7 +223,7 @@ WHEN NOT MATCHED THEN INSERT
 VALUES
     (source.ORDER_ID, source.CUSTOMER_ID, source.ORDER_DATE, source.STATUS, source.TOTAL_AMOUNT, CURRENT_TIMESTAMP(), CURRENT_TIMESTAMP())
                     ]]></db:sql>
-                    <db:input-parameters><![CDATA[#[vars.normalized.orders]]]></db:input-parameters>
+                    <db:bulk-input-parameters><![CDATA[#[vars.normalized.orders]]]></db:bulk-input-parameters>
                 </db:bulk-update>
             </try>
 
