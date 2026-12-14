@@ -17,12 +17,13 @@
         <file:connection workingDir="${output.dir}"/>
     </file:config>
 
-    <db:config name="MySQL_Database_Config">
-        <db:my-sql-connection host="${mysql.host}"
-                             port="${mysql.port}"
-                             user="${mysql.username}"
-                             password="${mysql.password}"
-                             database="${mysql.database}"/>
+    <!-- Snowflake is connected through Database Connector's generic JDBC connection. -->
+    <db:config name="Snowflake_Database_Config">
+        <db:generic-connection
+            driverClassName="net.snowflake.client.jdbc.SnowflakeDriver"
+            url="${snowflake.jdbc.url}"
+            user="${snowflake.username}"
+            password="${snowflake.password}"/>
     </db:config>
 
     <!-- Poll only the input root. The archive/ and pending/ child folders are not scanned. -->
@@ -47,8 +48,7 @@
         <logger level="INFO" message="#['Starting customer/order import: ' ++ vars.sourceFileName]"/>
 
         <try>
-            <!-- Convert either workbook sheets or the CustomerOrders XML document to one Java structure. -->
-            <ee:transform doc:name="Read, normalize and validate source file">
+            <ee:transform doc:name="Read, normalize and validate XLSX/XML">
                 <ee:variables>
                     <ee:set-variable variableName="normalized"><![CDATA[
 %dw 2.0
@@ -87,7 +87,7 @@ var orders =
     rows(rawOrders) map (o) -> {
         orderId: trim((o.orderId default "") as String),
         customerId: trim((o.customerId default "") as String),
-        orderDate: (o.orderDate as Date {format: "yyyy-MM-dd"}),
+        orderDate: (o.orderDate as Date {format: "yyyy-MM-dd"}) as String {format: "yyyy-MM-dd"},
         status: upper(trim((o.status default "") as String)),
         totalAmount: (o.totalAmount as Number)
     }
@@ -124,47 +124,72 @@ else
                 </ee:variables>
             </ee:transform>
 
-            <!-- Both upserts share one MySQL transaction. An order failure rolls back customer inserts too. -->
+            <!-- Snowflake MERGE statements make repeat imports idempotent for the generated business keys. -->
             <try transactionalAction="ALWAYS">
-                <db:bulk-insert config-ref="MySQL_Database_Config" doc:name="Upsert customers">
+                <db:bulk-update config-ref="Snowflake_Database_Config" doc:name="Merge customers into Snowflake">
                     <db:sql><![CDATA[
-INSERT INTO customers (customer_id, first_name, last_name, email, phone, city)
-VALUES (:customerId, :firstName, :lastName, :email, :phone, :city)
-ON DUPLICATE KEY UPDATE
-    first_name = VALUES(first_name),
-    last_name = VALUES(last_name),
-    email = VALUES(email),
-    phone = VALUES(phone),
-    city = VALUES(city)
+MERGE INTO MULE_CUSTOMER_ORDERS.PUBLIC.CUSTOMERS AS target
+USING (
+    SELECT
+        :customerId AS CUSTOMER_ID,
+        :firstName AS FIRST_NAME,
+        :lastName AS LAST_NAME,
+        :email AS EMAIL,
+        :phone AS PHONE,
+        :city AS CITY
+) AS source
+ON target.CUSTOMER_ID = source.CUSTOMER_ID
+WHEN MATCHED THEN UPDATE SET
+    FIRST_NAME = source.FIRST_NAME,
+    LAST_NAME = source.LAST_NAME,
+    EMAIL = source.EMAIL,
+    PHONE = source.PHONE,
+    CITY = source.CITY,
+    UPDATED_AT = CURRENT_TIMESTAMP()
+WHEN NOT MATCHED THEN INSERT
+    (CUSTOMER_ID, FIRST_NAME, LAST_NAME, EMAIL, PHONE, CITY, CREATED_AT, UPDATED_AT)
+VALUES
+    (source.CUSTOMER_ID, source.FIRST_NAME, source.LAST_NAME, source.EMAIL, source.PHONE, source.CITY, CURRENT_TIMESTAMP(), CURRENT_TIMESTAMP())
                     ]]></db:sql>
                     <db:input-parameters><![CDATA[#[vars.normalized.customers]]]></db:input-parameters>
-                </db:bulk-insert>
+                </db:bulk-update>
 
-                <db:bulk-insert config-ref="MySQL_Database_Config" doc:name="Upsert orders">
+                <db:bulk-update config-ref="Snowflake_Database_Config" doc:name="Merge orders into Snowflake">
                     <db:sql><![CDATA[
-INSERT INTO orders (order_id, customer_id, order_date, status, total_amount)
-VALUES (:orderId, :customerId, :orderDate, :status, :totalAmount)
-ON DUPLICATE KEY UPDATE
-    customer_id = VALUES(customer_id),
-    order_date = VALUES(order_date),
-    status = VALUES(status),
-    total_amount = VALUES(total_amount)
+MERGE INTO MULE_CUSTOMER_ORDERS.PUBLIC.ORDERS AS target
+USING (
+    SELECT
+        :orderId AS ORDER_ID,
+        :customerId AS CUSTOMER_ID,
+        TO_DATE(:orderDate, 'YYYY-MM-DD') AS ORDER_DATE,
+        :status AS STATUS,
+        :totalAmount AS TOTAL_AMOUNT
+) AS source
+ON target.ORDER_ID = source.ORDER_ID
+WHEN MATCHED THEN UPDATE SET
+    CUSTOMER_ID = source.CUSTOMER_ID,
+    ORDER_DATE = source.ORDER_DATE,
+    STATUS = source.STATUS,
+    TOTAL_AMOUNT = source.TOTAL_AMOUNT,
+    UPDATED_AT = CURRENT_TIMESTAMP()
+WHEN NOT MATCHED THEN INSERT
+    (ORDER_ID, CUSTOMER_ID, ORDER_DATE, STATUS, TOTAL_AMOUNT, CREATED_AT, UPDATED_AT)
+VALUES
+    (source.ORDER_ID, source.CUSTOMER_ID, source.ORDER_DATE, source.STATUS, source.TOTAL_AMOUNT, CURRENT_TIMESTAMP(), CURRENT_TIMESTAMP())
                     ]]></db:sql>
                     <db:input-parameters><![CDATA[#[vars.normalized.orders]]]></db:input-parameters>
-                </db:bulk-insert>
+                </db:bulk-update>
             </try>
 
-            <!-- Receipt is written only after the database transaction commits. -->
-            <set-payload value="#[write({status: 'SUCCESS', sourceFile: vars.sourceFileName, customerCount: sizeOf(vars.normalized.customers), orderCount: sizeOf(vars.normalized.orders), processedAt: now()}, 'application/json', {indent: true})]"/>
+            <set-payload value="#[write({status: 'SUCCESS', target: 'SNOWFLAKE', sourceFile: vars.sourceFileName, customerCount: sizeOf(vars.normalized.customers), orderCount: sizeOf(vars.normalized.orders), processedAt: now()}, 'application/json', {indent: true})]"/>
             <file:write config-ref="Output_File_Config"
                         path="#['processed/' ++ vars.outputBaseName ++ '.processed.json']"
                         mode="OVERWRITE"/>
             <logger level="INFO"
-                    message="#['SUCCESS: ' ++ vars.sourceFileName ++ ' | customers=' ++ sizeOf(vars.normalized.customers) ++ ' | orders=' ++ sizeOf(vars.normalized.orders) ++ ' | listener will archive source file']"/>
+                    message="#['SUCCESS: Snowflake import complete for ' ++ vars.sourceFileName ++ ' | customers=' ++ sizeOf(vars.normalized.customers) ++ ' | orders=' ++ sizeOf(vars.normalized.orders)]"/>
 
             <error-handler>
                 <on-error-propagate type="ANY" logException="true">
-                    <!-- Failed files are retained for retry/manual inspection; listener archive is disabled on failure. -->
                     <file:move config-ref="Input_File_Config"
                                sourcePath="#[vars.sourceFilePath]"
                                targetPath="${pending.dir}"
@@ -173,12 +198,12 @@ ON DUPLICATE KEY UPDATE
                                renameTo="#[vars.sourceFileName]"
                                doc:name="Move failed source file to pending"/>
 
-                    <set-payload value="#[write({status: 'FAILED', sourceFile: vars.sourceFileName, failedAt: now(), errorType: error.errorType as String, description: error.description}, 'application/json', {indent: true})]"/>
+                    <set-payload value="#[write({status: 'FAILED', target: 'SNOWFLAKE', sourceFile: vars.sourceFileName, failedAt: now(), errorType: error.errorType as String, description: error.description}, 'application/json', {indent: true})]"/>
                     <file:write config-ref="Output_File_Config"
                                 path="#['failed/' ++ vars.outputBaseName ++ '.failed.json']"
                                 mode="OVERWRITE"/>
                     <logger level="ERROR"
-                            message="#['FAILED: ' ++ vars.sourceFileName ++ ' | ' ++ error.description]"/>
+                            message="#['SNOWFLAKE IMPORT FAILED: ' ++ vars.sourceFileName ++ ' | ' ++ error.description]"/>
                 </on-error-propagate>
             </error-handler>
         </try>
