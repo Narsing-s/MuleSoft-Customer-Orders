@@ -197,6 +197,7 @@ WHEN NOT MATCHED THEN INSERT
 VALUES
     (source.CUSTOMER_ID, source.FIRST_NAME, source.LAST_NAME, source.EMAIL, source.PHONE, source.CITY, CURRENT_TIMESTAMP(), CURRENT_TIMESTAMP())
                     ]]></db:sql>
+                    <db:parameter-types/>
                     <db:bulk-input-parameters><![CDATA[#[vars.normalized.customers]]]></db:bulk-input-parameters>
                 </db:bulk-update>
 
@@ -223,6 +224,7 @@ WHEN NOT MATCHED THEN INSERT
 VALUES
     (source.ORDER_ID, source.CUSTOMER_ID, source.ORDER_DATE, source.STATUS, source.TOTAL_AMOUNT, CURRENT_TIMESTAMP(), CURRENT_TIMESTAMP())
                     ]]></db:sql>
+                    <db:parameter-types/>
                     <db:bulk-input-parameters><![CDATA[#[vars.normalized.orders]]]></db:bulk-input-parameters>
                 </db:bulk-update>
             </try>
