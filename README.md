@@ -1,6 +1,6 @@
 # MuleSoft Customer & Orders
 
-Mule 4.9.x + Anypoint Studio 7.21 + Java 17 starter integration.
+Mule 4.9.x + Anypoint Studio 7.21 + Java 17 + Snowflake JDBC integration.
 
 ## Automatic Excel and XML generation
 
@@ -8,62 +8,62 @@ The GitHub Actions workflow `.github/workflows/generate-customer-order-files.yml
 - `customers_orders.xlsx` — Customers and Orders worksheets.
 - `customers_orders.xml` — well-formed CustomerOrders XML.
 
-The generator creates a fresh dataset on every run: 12 newly identified customers and 20 newly identified orders, with randomized names, cities, phone numbers, order dates, statuses and amounts. Each run uses a UUID-based run ID, so customer IDs, order IDs and generated email addresses are unique across runs. The workflow validates the XML structure and uniqueness before publishing. It keeps the stable `customers_orders.xlsx` and `customers_orders.xml` filenames for the existing Windows sync and MuleSoft listener, and also creates immutable timestamped snapshots under `generated-files/archive/`. Every run creates stable latest aliases under `generated-files/` and uniquely named XLSX/XML files under `generated-files/pending/`. The workflow commits and uploads the complete `generated-files/` tree, so pending runs remain available in the repository and workflow artifacts. Only successfully processed files should be moved from pending to `generated-files/archive/`. Earlier generated snapshots that were previously stored in `archive/` have been preserved under `generated-files/legacy-generated-snapshots/` because their successful processing status could not be verified. Generated-file commits are ignored by the workflow's push trigger, so they do not create a workflow loop.
+The generator creates fresh datasets with 12 customers and 20 orders per run. Customer and order IDs are UUID-run-specific. The workflow publishes stable latest aliases and immutable timestamped snapshots. The Windows sync task downloads new versions as timestamped file pairs and preserves prior local files.
 
-## Automatically save generated files to your Windows PC
+## Local file synchronization
 
-GitHub-hosted runners cannot write directly to your PC's `C:\` drive. To copy the cloud-generated files to your PC automatically, install the small Windows sync task once:
+1. Download and run [install_local_sync.bat](https://raw.githubusercontent.com/Narsing-s/MuleSoft-Customer-Orders/main/install_local_sync.bat).
+2. It installs a Windows Task Scheduler task that checks GitHub every five minutes.
+3. New XLSX/XML versions are saved under `C:\Users\91938\Desktop\mulesoft file processing input data` without overwriting prior files.
+4. Logs are written to `%LOCALAPPDATA%\MuleSoftCustomerOrders\cloud-sync.log`.
 
-1. Open [install_local_sync.bat](https://raw.githubusercontent.com/Narsing-s/MuleSoft-Customer-Orders/main/install_local_sync.bat) and save it to your PC.
-2. Double-click `install_local_sync.bat`. Approve the normal Windows script prompt if shown.
-3. The installer creates a Windows Task Scheduler task named `MuleSoftCustomerOrdersCloudSync`, performs an initial sync, and checks GitHub every **5 minutes**.
-4. The sync setup also creates the local `archive` and `pending` folders under the input folder, plus `processed` and `failed` under the output folder. They are created even before MuleSoft processes its first file.
+The public repository is used for credential-free raw-file downloads. No GitHub token is needed.
 
-Each newly detected cloud version is saved as a timestamped pair directly in the input folder, for example:
+## Snowflake setup
 
-`customers_orders_20261204_101500.xlsx`
+1. In a Snowflake worksheet, run `database/schema.sql`. It creates database `MULE_CUSTOMER_ORDERS`, schema `PUBLIC`, and tables `CUSTOMERS` and `ORDERS`.
+2. Make sure your Snowflake user/role has USAGE on the warehouse, database and schema, plus SELECT/INSERT/UPDATE privileges on both tables (and CREATE privileges if you run the DDL).
+3. Use an existing Snowflake warehouse. The repository does not create or resize a warehouse, so it will not silently provision compute.
+4. Open `mule-app/src/main/resources/application.properties` and replace `YOUR_ACCOUNT_IDENTIFIER`, `YOUR_WAREHOUSE`, and `YOUR_ROLE` in `snowflake.jdbc.url`. Use the account identifier from your Snowflake account details, not the full browser URL.
+5. In Anypoint Studio Run Configurations → Arguments → VM Arguments, add:
+   ```text
+   -Dsnowflake.username=YOUR_SNOWFLAKE_USERNAME
+   -Dsnowflake.password=YOUR_SNOWFLAKE_PASSWORD
+   ```
+   Never commit credentials, private keys, or secret files to GitHub.
+6. Import `mule-app` as an existing Maven project, resolve dependencies, and run it with Java 17 and Mule Runtime 4.9.x.
 
-`customers_orders_20261204_101500.xml`
+The Mule Database Connector uses its Generic Connection with the Snowflake JDBC driver. The driver dependency is declared in `mule-app/pom.xml`.
 
-This preserves previous local versions and prevents a running Mule listener from having its input files silently overwritten. The cloud repository keeps the stable latest filenames at `generated-files/customers_orders.xlsx` and `generated-files/customers_orders.xml`.
+## MuleSoft processing flow
 
-No GitHub token, Anypoint password, repository secret, paid service, or Python installation is needed for the sync task. The repository must be publicly readable for this credential-free raw-file sync method. The sync log is at `%LOCALAPPDATA%\MuleSoftCustomerOrders\cloud-sync.log`.
+The File Listener polls only the top-level input folder every five seconds. The flow:
 
-To remove the task, run:
-```powershell
-schtasks.exe /Delete /TN MuleSoftCustomerOrdersCloudSync /F
-```
+1. Detects XLSX or XML and reads the Customers and Orders data.
+2. Normalizes the fields using DataWeave and validates required fields, email shape, amounts, and order-to-customer references.
+3. Uses Snowflake `MERGE` operations to upsert customers first and orders second.
+4. Writes a JSON success receipt only after both database operations complete.
+5. On failure, writes a failure receipt and moves the original source file to the input `pending/` folder. Successful source files are archived under input `archive/`.
 
-**Timing:** cloud generation runs every 5 minutes (GitHub's minimum scheduled interval); the Windows task checks for the latest files every 5 minutes. If the PC is offline, GitHub continues generating files. When the PC reconnects and the user is logged in, the next successful sync downloads the latest Excel and XML pair. Intermediate versions generated while offline are not retained.
+The SQL statements target `MULE_CUSTOMER_ORDERS.PUBLIC.CUSTOMERS` and `MULE_CUSTOMER_ORDERS.PUBLIC.ORDERS`.
 
-## Optional: process the files with MuleSoft and MySQL
+**Snowflake constraint note:** Standard Snowflake table primary-key and foreign-key constraints are informational and are not enforced. The flow therefore performs MERGE-based repeat handling by customer and order IDs. Do not run overlapping copies of the same input file. The two MERGE operations are enclosed in a Mule transaction, but a live Snowflake transaction test is still required in your account before production use.
 
-The Mule application polls only the top-level input folder every five seconds. For each XLSX/XML file it reads and validates the data, transforms it with DataWeave, and upserts customers and orders into MySQL. A file is moved to the input folder's `archive/` directory only after both database bulk operations and the success receipt write complete. If validation, transformation, database processing, or receipt writing fails, Mule writes a failure receipt under output `failed/` and moves the original input file into the input folder's `pending/` directory. The File Listener's archive post-action runs only for successful processing; `applyPostActionWhenFailed="false"` prevents a failed file from being archived. The error handler explicitly moves failed files to `pending/` and propagates the error.
+## Versions
 
-1. Install Java 17, Anypoint Studio 7.21, Mule Runtime 4.9.x, and MySQL 8.
-2. Execute `database/schema.sql` in MySQL Workbench.
-3. Import `mule-app` into Studio as an existing Maven project and resolve connector dependencies.
-4. Supply the MySQL connection username and password locally through Studio Run Configurations as JVM system properties named `mysql.username` and `mysql.password`. **Do not commit credentials, passwords, or secret files to this repository.**
-5. Run the Mule application. The sync task places generated XLSX/XML files in the configured input folder.
+- Java 17
+- Mule Runtime 4.9.0
+- Anypoint Studio 7.21
+- File Connector 1.5.2
+- Database Connector 1.14.10
+- Snowflake JDBC 4.4.1
 
-The optional Mule flow writes successful receipts to output `processed\`, failed receipts to output `failed\`, and moves source files to input `_archive\`.
+## File lifecycle
 
-## File structure
+- Input: `mulesoft file processing input data/`
+- Successful originals: `input data/archive/`
+- Failed originals: `input data/pending/`
+- Success receipts: `mulesoft file processing output/processed/`
+- Failure receipts: `mulesoft file processing output/failed/`
 
-- `.github/workflows/generate-customer-order-files.yml`: cloud generation and publishing.
-- `install_local_sync.bat`: one-time Windows sync installer.
-- `scripts/sync_generated_files.ps1`: five-minute cloud-to-PC sync task and local lifecycle-folder setup.
-- `generator/generate_all.py`: creates fresh randomized XLSX/XML files on every run, preserving each run as uniquely named files in `generated-files/` until processing succeeds.
-- `generated-files/pending/`: holding folder for generated files awaiting successful MuleSoft processing.
-- `generated-files/archive/`: reserved for files confirmed successfully processed by MuleSoft.
-- `generated-files/legacy-generated-snapshots/`: preserves historical generated snapshots whose processing status is unknown.
-- `database/schema.sql`: MySQL schema.
-- `mule-app/pom.xml`: Mule Maven application.
-
-## Notes
-
-- XLSX is supported; legacy `.xls` is not.
-- The File Listener polls; it is not an operating-system filesystem event hook.
-- Customer and order bulk upserts are sequential operations, not one cross-table transaction. Add transaction handling and audit/idempotency tables before production use.
-- Connector patch versions may need adjustment for your Anypoint Exchange access and Studio compatibility.
-- The Mule runtime build and database connectivity still need to be verified on your workstation.
+The File Listener polls; it is not an operating-system filesystem event hook. XLSX is supported; legacy XLS is not.
