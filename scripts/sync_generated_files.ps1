@@ -74,7 +74,7 @@ function Invoke-DownloadWithRetry([string]$Uri, [string]$OutFile, [int]$MaxAttem
                 throw "Download failed after $MaxAttempts attempts: $Uri. Last error: $message"
             }
             $delay = $delays[$attempt - 1]
-            Write-Log "Download attempt $attempt/$MaxAttempts failed for $Uri: $message. Retrying in $delay seconds."
+            Write-Log "Download attempt $attempt/$MaxAttempts failed for ${Uri}: $message. Retrying in $delay seconds."
             Start-Sleep -Seconds $delay
         }
     }
