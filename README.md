@@ -14,7 +14,7 @@ The generator creates fresh datasets with 12 customers and 20 orders per run. Cu
 
 1. Download and run [install_local_sync.bat](https://raw.githubusercontent.com/Narsing-s/MuleSoft-Customer-Orders/main/install_local_sync.bat).
 2. It installs a Windows Task Scheduler task that checks GitHub every five minutes.
-3. New XLSX/XML versions are saved under `C:\Users\91938\Desktop\mulesoft file processing input data` without overwriting prior files.
+3. New XLSX/XML versions are saved under `C:\MuleData\input` without overwriting prior files. Lifecycle folders are `C:\MuleData\input\archive`, `C:\MuleData\input\pending`, `C:\MuleData\output\processed`, and `C:\MuleData\output\failed`.
 4. Logs are written to `%LOCALAPPDATA%\MuleSoftCustomerOrders\cloud-sync.log`.
 
 The public repository is used for credential-free raw-file downloads. No GitHub token is needed.
@@ -60,10 +60,10 @@ The SQL statements target `MULE_CUSTOMER_ORDERS.PUBLIC.CUSTOMERS` and `MULE_CUST
 
 ## File lifecycle
 
-- Input: `mulesoft file processing input data/`
-- Successful originals: `input data/archive/`
-- Failed originals: `input data/pending/`
-- Success receipts: `mulesoft file processing output/processed/`
-- Failure receipts: `mulesoft file processing output/failed/`
+- Input: `C:\MuleData\input`
+- Successful originals: `C:\MuleData\input\archive`
+- Failed originals: `C:\MuleData\input\pending`
+- Success receipts: `C:\MuleData\output\processed`
+- Failure receipts: `C:\MuleData\output\failed`
 
 The File Listener polls; it is not an operating-system filesystem event hook. XLSX is supported; legacy XLS is not.
