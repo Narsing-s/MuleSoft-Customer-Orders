@@ -18,9 +18,9 @@ if errorlevel 1 (
 )
 echo.
 echo SUCCESS: the sync task is installed.
-echo Destination: C:\Users\91938\Desktop\mulesoft file processing input data
-echo Lifecycle folders created: archive and pending under the input folder.
-echo Output folders created: processed and failed under the output folder.
-echo New files will be checked automatically every 5 minutes.
+echo Mule input destination: C:\MuleData\input
+echo Repository mirror: %%USERPROFILE%%\Desktop\MuleSoft-Customer-Orders-Live\generated-files\pending
+echo Existing files are preserved; no destination file is overwritten.
+echo New GitHub pending files are checked automatically every 5 minutes.
 pause
 endlocal
