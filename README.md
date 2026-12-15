@@ -14,8 +14,11 @@ The generator creates fresh datasets with 12 customers and 20 orders per run. Cu
 
 1. Download and run [install_local_sync.bat](https://raw.githubusercontent.com/Narsing-s/MuleSoft-Customer-Orders/main/install_local_sync.bat).
 2. It installs a Windows Task Scheduler task that checks GitHub every five minutes.
-3. New XLSX/XML versions are saved under `C:\MuleData\input` without overwriting prior files. Lifecycle folders are `C:\MuleData\input\archive`, `C:\MuleData\input\pending`, `C:\MuleData\output\processed`, and `C:\MuleData\output\failed`.
-4. Logs are written to `%LOCALAPPDATA%\MuleSoftCustomerOrders\cloud-sync.log`.
+3. Timestamped XLSX/XML pairs in GitHub `generated-files/pending` are mirrored into the local clone at `Desktop\MuleSoft-Customer-Orders-Live\generated-files\pending` and copied into `C:\MuleData\input` for MuleSoft processing.
+4. Existing files are never overwritten. Files already in the input archive or failure-pending folder are not re-queued. Incomplete or invalid downloads are skipped or logged.
+5. Lifecycle folders are `C:\MuleData\input\archive`, `C:\MuleData\input\pending`, `C:\MuleData\output\processed`, and `C:\MuleData\output\failed`.
+6. Logs are written to `%LOCALAPPDATA%\MuleSoftCustomerOrders\cloud-sync.log`.
+7. The first run may backfill all timestamped pairs currently in GitHub `generated-files/pending`; MuleSoft may therefore see multiple files to process. The PC must be powered on and connected to the internet for the local sync task to run.
 
 The public repository is used for credential-free raw-file downloads. No GitHub token is needed.
 
