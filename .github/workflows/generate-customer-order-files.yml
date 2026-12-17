@@ -64,6 +64,25 @@ jobs:
           root = ET.parse(xml_file).getroot()
           customers = root.find("Customers").findall("Customer")
           orders = root.find("Orders").findall("Order")
+          runs = []
+          pending = base / "pending"
+          for run_xlsx in sorted(pending.glob("customers_orders_*.xlsx"))[-288:]:
+              run_xml = run_xlsx.with_suffix(".xml")
+              if not run_xml.is_file():
+                  continue
+              run_root = ET.parse(run_xml).getroot()
+              run_customers = run_root.find("Customers").findall("Customer")
+              run_orders = run_root.find("Orders").findall("Order")
+              runs.append({
+                  "runId": run_root.attrib["runId"],
+                  "generatedAt": run_root.attrib.get("generatedAt", ""),
+                  "customerCount": len(run_customers),
+                  "orderCount": len(run_orders),
+                  "xlsxPath": run_xlsx.relative_to(base).as_posix(),
+                  "xmlPath": run_xml.relative_to(base).as_posix(),
+                  "xlsxSha256": hashlib.sha256(run_xlsx.read_bytes()).hexdigest(),
+                  "xmlSha256": hashlib.sha256(run_xml.read_bytes()).hexdigest(),
+              })
           manifest = {
               "schemaVersion": 1,
               "runId": root.attrib["runId"],
@@ -74,9 +93,10 @@ jobs:
                   "xlsx": {"path": "customers_orders.xlsx", "sha256": hashlib.sha256(xlsx.read_bytes()).hexdigest()},
                   "xml": {"path": "customers_orders.xml", "sha256": hashlib.sha256(xml_file.read_bytes()).hexdigest()},
               },
+              "runs": runs,
           }
           (base / "portal-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-          print(f"Portal manifest ready for run {manifest['runId']}")
+          print(f"Portal manifest indexes {len(runs)} matching generated runs; latest is {manifest['runId']}")
           PY
 
       - name: Publish latest files for local sync
