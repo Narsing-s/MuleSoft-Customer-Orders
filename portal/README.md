@@ -23,3 +23,9 @@ Import this same repository and set **Root Directory** to `portal`. Framework pr
 
 ## Storage and status updates
 Imported data and import history are saved in this browser profile using localStorage. Automatic sync runs while the portal is open; it checks every 30 seconds and does not require a Vercel redeployment for generated data updates. Status edits are local overrides and do not modify generated files in GitHub. This is not a shared multi-user data store; clearing browser site data removes the local portal copy.
+
+## Analytics and monitoring
+- The overview includes order value grouped by status, a seven-date order-value trend, and a live activity feed derived from locally recorded imports.
+- The order register can export the currently filtered/search-matched orders as CSV or XLSX.
+- The Integration monitor reports locally recorded portal imports, synced run IDs, refresh cadence and the manifest's integrity checks.
+- The manifest currently does not publish MuleSoft deployment or flow execution outcomes. The monitor explicitly labels that state as not exposed; use GitHub Actions or Anypoint monitoring for execution results.
