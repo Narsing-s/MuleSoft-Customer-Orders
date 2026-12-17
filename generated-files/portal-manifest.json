@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "runId": "679D9D8C413D",
+  "generatedAt": "2026-12-17T04:18:25+00:00",
+  "customerCount": 12,
+  "orderCount": 20,
+  "files": {
+    "xlsx": {
+      "path": "customers_orders.xlsx",
+      "sha256": "b055531385846198d76ab3348bd1da9323cef038778e958f8d34a1c64bd80935"
+    },
+    "xml": {
+      "path": "customers_orders.xml",
+      "sha256": "08ce8ee386ce743c2e141fe5cfd1f08edc9d5c0bab9376a405a538d41198500d"
+    }
+  }
+}
