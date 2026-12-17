@@ -5,3 +5,42 @@
 /* Analytics, activity and integration observability */
 .export-actions{display:flex;gap:7px}.analytics-grid{align-items:stretch}.finance-row{display:grid;grid-template-columns:minmax(135px,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid #f1f3f6}.finance-row>div:first-child{display:flex;align-items:center;gap:7px}.finance-row>div:first-child b{font-size:10px;color:#4b5a70}.finance-row>div:first-child small{font-size:8px;color:#9aa4b2;margin-left:auto}.finance-row>strong{font-size:10px;color:#3b4b61}.finance-track{grid-column:1/-1;height:5px;border-radius:6px;background:#f0f2f6;overflow:hidden}.finance-track i{height:100%;display:block;border-radius:6px}.trend-chart{height:190px;display:flex;align-items:flex-end;justify-content:space-around;gap:9px;padding:15px 0 0}.trend-col{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;min-width:0}.trend-col>b{font-size:8px;color:#738197;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.trend-col>i{display:block;width:min(28px,75%);min-height:10px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#7892ef,#496bd8)}.trend-col>small{font-size:8px;color:#9aa4b2;white-space:nowrap}.activity-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #f0f2f6}.activity-icon{width:31px;height:31px;display:grid;place-items:center;background:#edf2ff;color:#5574d6;border-radius:8px;font-size:15px}.activity-row>div{flex:1;min-width:0}.activity-row b{display:block;color:#3c4b60;font-size:10px;overflow-wrap:anywhere}.activity-row small{display:block;color:#98a3b2;font-size:9px;margin-top:3px;overflow-wrap:anywhere}.activity-row>strong{font-size:9px;color:#718097;white-space:nowrap}.monitor-line{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid #f0f2f6}.monitor-line span{font-size:9px;color:#8491a4}.monitor-line b{font-size:9px;color:#42536c;text-align:right;overflow-wrap:anywhere;max-width:62%}.analytics-grid .panel{min-width:0}
 @media(max-width:520px){.export-actions{width:100%}.export-actions button{flex:1}.finance-row{grid-template-columns:minmax(0,1fr) auto}.finance-row>div:first-child small{margin-left:auto}.trend-chart{gap:4px}.trend-col>b{font-size:7px}.activity-row{align-items:flex-start}.activity-row>strong{white-space:normal;text-align:right;max-width:100px}.monitor-line{align-items:flex-start}.monitor-line b{max-width:58%}}
+
+
+/* Subtle motion: OrderDesk navigation and Operations overview */
+.side{isolation:isolate}
+.side::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:210px;height:210px;right:-125px;top:18%;border-radius:50%;background:radial-gradient(circle,#4669e533 0%,#4669e300 70%);animation:deskGlow 9s ease-in-out infinite alternate}
+.brandmark{animation:brandBob 4.8s ease-in-out infinite;transition:transform .25s ease,box-shadow .25s ease}
+.brand:hover .brandmark{transform:rotate(-8deg) scale(1.08);box-shadow:0 8px 22px #4669e566}
+.workspace{transition:transform .28s ease,border-color .28s ease,background .28s ease}
+.workspace:hover{transform:translateX(4px);border-color:#526b91;background:#223653}
+.nav{position:relative;overflow:hidden;transition:transform .22s ease,background .22s ease,color .22s ease}
+.nav:hover{transform:translateX(5px);background:#1d2d46;color:#fff}
+.nav.chosen{animation:navSettle .35s ease-out}
+.nav.chosen::after{content:"";position:absolute;left:0;top:22%;bottom:22%;width:3px;border-radius:0 4px 4px 0;background:#a6b8ff;box-shadow:0 0 12px #8198ff99}
+.hero{background-size:180% 180%;animation:heroGradient 13s ease-in-out infinite alternate;transform-origin:center}
+.hero::before{content:"";position:absolute;inset:-45%;pointer-events:none;background:linear-gradient(115deg,transparent 42%,#ffffff0b 50%,transparent 58%);transform:translateX(-35%) rotate(-8deg);animation:heroSheen 11s ease-in-out infinite}
+.heroart{z-index:1;animation:artDrift 7s ease-in-out infinite}
+.orbit{transform-origin:center;animation:orbitTurn 34s linear infinite}
+.tile{animation:tileFloat 5.5s ease-in-out infinite;transition:transform .3s ease,box-shadow .3s ease}
+.tile:hover{transform:translateY(-7px) rotate(1deg);box-shadow:0 18px 36px #08182c77}
+.float{animation:floatBob 4.2s ease-in-out infinite;transition:transform .25s ease}
+.float:hover{transform:translateY(-5px)}
+.metric,.panel{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.metric:hover,.panel:hover{transform:translateY(-3px);box-shadow:0 12px 28px #1d35500d;border-color:#dfe6f2}
+.metric:nth-child(2){transition-delay:.025s}.metric:nth-child(3){transition-delay:.05s}.metric:nth-child(4){transition-delay:.075s}
+.finance-track i,.track i{transition:width .8s cubic-bezier(.2,.75,.25,1)}
+.trend-col>i{transform-origin:bottom;animation:barRise .75s cubic-bezier(.2,.75,.25,1) both}
+.trend-col:nth-child(2)>i{animation-delay:.06s}.trend-col:nth-child(3)>i{animation-delay:.12s}.trend-col:nth-child(4)>i{animation-delay:.18s}.trend-col:nth-child(5)>i{animation-delay:.24s}.trend-col:nth-child(6)>i{animation-delay:.3s}.trend-col:nth-child(7)>i{animation-delay:.36s}
+@keyframes brandBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes deskGlow{from{transform:translate(-12px,-10px);opacity:.55}to{transform:translate(15px,24px);opacity:1}}
+@keyframes navSettle{0%{transform:translateX(-4px)}100%{transform:translateX(0)}}
+@keyframes heroGradient{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes heroSheen{0%,65%{transform:translateX(-45%) rotate(-8deg);opacity:0}78%{opacity:1}100%{transform:translateX(45%) rotate(-8deg);opacity:0}}
+@keyframes artDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes orbitTurn{to{transform:rotate(360deg)}}
+@keyframes tileFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes floatBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@keyframes barRise{from{transform:scaleY(.15);opacity:.5}to{transform:scaleY(1);opacity:1}}
+@media(hover:none){.metric:hover,.panel:hover,.tile:hover{transform:none;box-shadow:none}.nav:hover,.workspace:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.side::after,.brandmark,.hero,.hero::before,.heroart,.orbit,.tile,.float,.trend-col>i,.nav.chosen{animation:none!important}.nav,.workspace,.metric,.panel,.tile,.float,.brandmark{transition:none!important}.finance-track i,.track i{transition:none!important}}
