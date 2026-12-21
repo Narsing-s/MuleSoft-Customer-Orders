@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "runId": "DED57DB5FF2D",
-  "generatedAt": "2026-12-21T13:18:48+00:00",
+  "runId": "859897B7F81E",
+  "generatedAt": "2026-12-21T21:45:09+00:00",
   "customerCount": 12,
   "orderCount": 20,
   "files": {
     "xlsx": {
       "path": "customers_orders.xlsx",
-      "sha256": "02f1ed3b13f58a19d8e715e2a8dbddd7927d836c6b7f901b3fdd0739a74eba88"
+      "sha256": "4b01dfff16bd4854829f99afe1d953f7276a33287b01452f65c2f7e340cdd739"
     },
     "xml": {
       "path": "customers_orders.xml",
-      "sha256": "7790387be5ee0c1e85d99f2736be53c7b1d3551454fb86d902612d1f21a80b1a"
+      "sha256": "80d74b28672c5b8416ce692cfd0b7fa774df33e4cb6a02baa7201086ef15e5de"
     }
   },
   "runs": [
@@ -804,6 +804,16 @@
       "xmlPath": "pending/customers_orders_20261221T131848_DED57DB5FF2D.xml",
       "xlsxSha256": "02f1ed3b13f58a19d8e715e2a8dbddd7927d836c6b7f901b3fdd0739a74eba88",
       "xmlSha256": "7790387be5ee0c1e85d99f2736be53c7b1d3551454fb86d902612d1f21a80b1a"
+    },
+    {
+      "runId": "859897B7F81E",
+      "generatedAt": "2026-12-21T21:45:09+00:00",
+      "customerCount": 12,
+      "orderCount": 20,
+      "xlsxPath": "pending/customers_orders_20261221T214509_859897B7F81E.xlsx",
+      "xmlPath": "pending/customers_orders_20261221T214509_859897B7F81E.xml",
+      "xlsxSha256": "4b01dfff16bd4854829f99afe1d953f7276a33287b01452f65c2f7e340cdd739",
+      "xmlSha256": "80d74b28672c5b8416ce692cfd0b7fa774df33e4cb6a02baa7201086ef15e5de"
     }
   ]
 }
