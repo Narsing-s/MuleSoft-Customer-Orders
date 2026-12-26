@@ -1,243 +1,243 @@
 <?xml version='1.0' encoding='utf-8'?>
-<CustomerOrders runId="A73929DB4E9F" generatedAt="2026-12-26T14:13:29+00:00">
+<CustomerOrders runId="933D7ECBBACB" generatedAt="2026-12-26T18:56:33+00:00">
   <Customers>
     <Customer>
-      <customerId>CUST-A73929DB4E9F-001</customerId>
-      <firstName>Kabir</firstName>
-      <lastName>Nair</lastName>
-      <email>cust-a73929db4e9f-001@example.test</email>
-      <phone>+916552853441</phone>
-      <city>Hyderabad</city>
-    </Customer>
-    <Customer>
-      <customerId>CUST-A73929DB4E9F-002</customerId>
+      <customerId>CUST-933D7ECBBACB-001</customerId>
       <firstName>Vihaan</firstName>
-      <lastName>Iyer</lastName>
-      <email>cust-a73929db4e9f-002@example.test</email>
-      <phone>+919402426883</phone>
-      <city>Pune</city>
-    </Customer>
-    <Customer>
-      <customerId>CUST-A73929DB4E9F-003</customerId>
-      <firstName>Aadhya</firstName>
-      <lastName>Pillai</lastName>
-      <email>cust-a73929db4e9f-003@example.test</email>
-      <phone>+919210831517</phone>
-      <city>Bengaluru</city>
-    </Customer>
-    <Customer>
-      <customerId>CUST-A73929DB4E9F-004</customerId>
-      <firstName>Reyansh</firstName>
-      <lastName>Nair</lastName>
-      <email>cust-a73929db4e9f-004@example.test</email>
-      <phone>+917935527351</phone>
-      <city>Delhi</city>
-    </Customer>
-    <Customer>
-      <customerId>CUST-A73929DB4E9F-005</customerId>
-      <firstName>Neil</firstName>
-      <lastName>Singh</lastName>
-      <email>cust-a73929db4e9f-005@example.test</email>
-      <phone>+916736987509</phone>
-      <city>Jaipur</city>
-    </Customer>
-    <Customer>
-      <customerId>CUST-A73929DB4E9F-006</customerId>
-      <firstName>Aadhya</firstName>
-      <lastName>Nair</lastName>
-      <email>cust-a73929db4e9f-006@example.test</email>
-      <phone>+916655370556</phone>
-      <city>Pune</city>
-    </Customer>
-    <Customer>
-      <customerId>CUST-A73929DB4E9F-007</customerId>
-      <firstName>Ishaan</firstName>
-      <lastName>Patel</lastName>
-      <email>cust-a73929db4e9f-007@example.test</email>
-      <phone>+918345335934</phone>
-      <city>Visakhapatnam</city>
-    </Customer>
-    <Customer>
-      <customerId>CUST-A73929DB4E9F-008</customerId>
-      <firstName>Avni</firstName>
-      <lastName>Joshi</lastName>
-      <email>cust-a73929db4e9f-008@example.test</email>
-      <phone>+917608118641</phone>
-      <city>Mumbai</city>
-    </Customer>
-    <Customer>
-      <customerId>CUST-A73929DB4E9F-009</customerId>
-      <firstName>Aadhya</firstName>
-      <lastName>Rao</lastName>
-      <email>cust-a73929db4e9f-009@example.test</email>
-      <phone>+918211943100</phone>
-      <city>Vijayawada</city>
-    </Customer>
-    <Customer>
-      <customerId>CUST-A73929DB4E9F-010</customerId>
-      <firstName>Kabir</firstName>
       <lastName>Reddy</lastName>
-      <email>cust-a73929db4e9f-010@example.test</email>
-      <phone>+919092662961</phone>
+      <email>cust-933d7ecbbacb-001@example.test</email>
+      <phone>+918167875982</phone>
       <city>Pune</city>
     </Customer>
     <Customer>
-      <customerId>CUST-A73929DB4E9F-011</customerId>
-      <firstName>Arjun</firstName>
-      <lastName>Kumar</lastName>
-      <email>cust-a73929db4e9f-011@example.test</email>
-      <phone>+917964836105</phone>
+      <customerId>CUST-933D7ECBBACB-002</customerId>
+      <firstName>Saanvi</firstName>
+      <lastName>Sharma</lastName>
+      <email>cust-933d7ecbbacb-002@example.test</email>
+      <phone>+918113490203</phone>
       <city>Kolkata</city>
     </Customer>
     <Customer>
-      <customerId>CUST-A73929DB4E9F-012</customerId>
-      <firstName>Ishita</firstName>
-      <lastName>Verma</lastName>
-      <email>cust-a73929db4e9f-012@example.test</email>
-      <phone>+918706989511</phone>
+      <customerId>CUST-933D7ECBBACB-003</customerId>
+      <firstName>Saanvi</firstName>
+      <lastName>Kulkarni</lastName>
+      <email>cust-933d7ecbbacb-003@example.test</email>
+      <phone>+916821807387</phone>
+      <city>Chennai</city>
+    </Customer>
+    <Customer>
+      <customerId>CUST-933D7ECBBACB-004</customerId>
+      <firstName>Aditya</firstName>
+      <lastName>Sharma</lastName>
+      <email>cust-933d7ecbbacb-004@example.test</email>
+      <phone>+918434846613</phone>
+      <city>Kolkata</city>
+    </Customer>
+    <Customer>
+      <customerId>CUST-933D7ECBBACB-005</customerId>
+      <firstName>Reyansh</firstName>
+      <lastName>Rao</lastName>
+      <email>cust-933d7ecbbacb-005@example.test</email>
+      <phone>+917170191193</phone>
       <city>Vijayawada</city>
+    </Customer>
+    <Customer>
+      <customerId>CUST-933D7ECBBACB-006</customerId>
+      <firstName>Tara</firstName>
+      <lastName>Patel</lastName>
+      <email>cust-933d7ecbbacb-006@example.test</email>
+      <phone>+916058062718</phone>
+      <city>Visakhapatnam</city>
+    </Customer>
+    <Customer>
+      <customerId>CUST-933D7ECBBACB-007</customerId>
+      <firstName>Saanvi</firstName>
+      <lastName>Sharma</lastName>
+      <email>cust-933d7ecbbacb-007@example.test</email>
+      <phone>+918396738716</phone>
+      <city>Hyderabad</city>
+    </Customer>
+    <Customer>
+      <customerId>CUST-933D7ECBBACB-008</customerId>
+      <firstName>Anaya</firstName>
+      <lastName>Verma</lastName>
+      <email>cust-933d7ecbbacb-008@example.test</email>
+      <phone>+917664297928</phone>
+      <city>Delhi</city>
+    </Customer>
+    <Customer>
+      <customerId>CUST-933D7ECBBACB-009</customerId>
+      <firstName>Tara</firstName>
+      <lastName>Rao</lastName>
+      <email>cust-933d7ecbbacb-009@example.test</email>
+      <phone>+917603186662</phone>
+      <city>Kochi</city>
+    </Customer>
+    <Customer>
+      <customerId>CUST-933D7ECBBACB-010</customerId>
+      <firstName>Anaya</firstName>
+      <lastName>Kumar</lastName>
+      <email>cust-933d7ecbbacb-010@example.test</email>
+      <phone>+919005158832</phone>
+      <city>Delhi</city>
+    </Customer>
+    <Customer>
+      <customerId>CUST-933D7ECBBACB-011</customerId>
+      <firstName>Avni</firstName>
+      <lastName>Pillai</lastName>
+      <email>cust-933d7ecbbacb-011@example.test</email>
+      <phone>+919079870714</phone>
+      <city>Jaipur</city>
+    </Customer>
+    <Customer>
+      <customerId>CUST-933D7ECBBACB-012</customerId>
+      <firstName>Myra</firstName>
+      <lastName>Gupta</lastName>
+      <email>cust-933d7ecbbacb-012@example.test</email>
+      <phone>+918438320463</phone>
+      <city>Kolkata</city>
     </Customer>
   </Customers>
   <Orders>
     <Order>
-      <orderId>ORD-A73929DB4E9F-0001</orderId>
-      <customerId>CUST-A73929DB4E9F-004</customerId>
-      <orderDate>2026-12-13</orderDate>
-      <status>PLACED</status>
-      <totalAmount>21436.9</totalAmount>
-    </Order>
-    <Order>
-      <orderId>ORD-A73929DB4E9F-0002</orderId>
-      <customerId>CUST-A73929DB4E9F-003</customerId>
-      <orderDate>2026-12-11</orderDate>
+      <orderId>ORD-933D7ECBBACB-0001</orderId>
+      <customerId>CUST-933D7ECBBACB-004</customerId>
+      <orderDate>2026-11-12</orderDate>
       <status>SHIPPED</status>
-      <totalAmount>2448.68</totalAmount>
+      <totalAmount>15403.59</totalAmount>
     </Order>
     <Order>
-      <orderId>ORD-A73929DB4E9F-0003</orderId>
-      <customerId>CUST-A73929DB4E9F-010</customerId>
+      <orderId>ORD-933D7ECBBACB-0002</orderId>
+      <customerId>CUST-933D7ECBBACB-006</customerId>
+      <orderDate>2026-11-02</orderDate>
+      <status>DELIVERED</status>
+      <totalAmount>8640.07</totalAmount>
+    </Order>
+    <Order>
+      <orderId>ORD-933D7ECBBACB-0003</orderId>
+      <customerId>CUST-933D7ECBBACB-004</customerId>
+      <orderDate>2026-12-20</orderDate>
+      <status>PROCESSING</status>
+      <totalAmount>11199.9</totalAmount>
+    </Order>
+    <Order>
+      <orderId>ORD-933D7ECBBACB-0004</orderId>
+      <customerId>CUST-933D7ECBBACB-010</customerId>
+      <orderDate>2026-12-10</orderDate>
+      <status>CANCELLED</status>
+      <totalAmount>20379.7</totalAmount>
+    </Order>
+    <Order>
+      <orderId>ORD-933D7ECBBACB-0005</orderId>
+      <customerId>CUST-933D7ECBBACB-001</customerId>
+      <orderDate>2026-12-18</orderDate>
+      <status>PROCESSING</status>
+      <totalAmount>15514.48</totalAmount>
+    </Order>
+    <Order>
+      <orderId>ORD-933D7ECBBACB-0006</orderId>
+      <customerId>CUST-933D7ECBBACB-009</customerId>
+      <orderDate>2026-12-26</orderDate>
+      <status>PROCESSING</status>
+      <totalAmount>19385.96</totalAmount>
+    </Order>
+    <Order>
+      <orderId>ORD-933D7ECBBACB-0007</orderId>
+      <customerId>CUST-933D7ECBBACB-010</customerId>
       <orderDate>2026-12-12</orderDate>
       <status>SHIPPED</status>
-      <totalAmount>9968.1</totalAmount>
+      <totalAmount>12716.83</totalAmount>
     </Order>
     <Order>
-      <orderId>ORD-A73929DB4E9F-0004</orderId>
-      <customerId>CUST-A73929DB4E9F-004</customerId>
-      <orderDate>2026-12-25</orderDate>
+      <orderId>ORD-933D7ECBBACB-0008</orderId>
+      <customerId>CUST-933D7ECBBACB-007</customerId>
+      <orderDate>2026-11-13</orderDate>
       <status>PROCESSING</status>
-      <totalAmount>3057.68</totalAmount>
+      <totalAmount>24304.9</totalAmount>
     </Order>
     <Order>
-      <orderId>ORD-A73929DB4E9F-0005</orderId>
-      <customerId>CUST-A73929DB4E9F-002</customerId>
+      <orderId>ORD-933D7ECBBACB-0009</orderId>
+      <customerId>CUST-933D7ECBBACB-011</customerId>
+      <orderDate>2026-11-17</orderDate>
+      <status>PROCESSING</status>
+      <totalAmount>16342.21</totalAmount>
+    </Order>
+    <Order>
+      <orderId>ORD-933D7ECBBACB-0010</orderId>
+      <customerId>CUST-933D7ECBBACB-012</customerId>
+      <orderDate>2026-10-29</orderDate>
+      <status>SHIPPED</status>
+      <totalAmount>13740.57</totalAmount>
+    </Order>
+    <Order>
+      <orderId>ORD-933D7ECBBACB-0011</orderId>
+      <customerId>CUST-933D7ECBBACB-008</customerId>
+      <orderDate>2026-11-27</orderDate>
+      <status>PROCESSING</status>
+      <totalAmount>23336.41</totalAmount>
+    </Order>
+    <Order>
+      <orderId>ORD-933D7ECBBACB-0012</orderId>
+      <customerId>CUST-933D7ECBBACB-004</customerId>
       <orderDate>2026-11-28</orderDate>
-      <status>PLACED</status>
-      <totalAmount>1864.9</totalAmount>
-    </Order>
-    <Order>
-      <orderId>ORD-A73929DB4E9F-0006</orderId>
-      <customerId>CUST-A73929DB4E9F-004</customerId>
-      <orderDate>2026-12-02</orderDate>
       <status>CANCELLED</status>
-      <totalAmount>20718.99</totalAmount>
+      <totalAmount>14109.12</totalAmount>
     </Order>
     <Order>
-      <orderId>ORD-A73929DB4E9F-0007</orderId>
-      <customerId>CUST-A73929DB4E9F-008</customerId>
+      <orderId>ORD-933D7ECBBACB-0013</orderId>
+      <customerId>CUST-933D7ECBBACB-006</customerId>
+      <orderDate>2026-12-03</orderDate>
+      <status>PROCESSING</status>
+      <totalAmount>23955.91</totalAmount>
+    </Order>
+    <Order>
+      <orderId>ORD-933D7ECBBACB-0014</orderId>
+      <customerId>CUST-933D7ECBBACB-006</customerId>
+      <orderDate>2026-11-11</orderDate>
+      <status>PLACED</status>
+      <totalAmount>24151.91</totalAmount>
+    </Order>
+    <Order>
+      <orderId>ORD-933D7ECBBACB-0015</orderId>
+      <customerId>CUST-933D7ECBBACB-007</customerId>
+      <orderDate>2026-12-23</orderDate>
+      <status>PLACED</status>
+      <totalAmount>7472.02</totalAmount>
+    </Order>
+    <Order>
+      <orderId>ORD-933D7ECBBACB-0016</orderId>
+      <customerId>CUST-933D7ECBBACB-006</customerId>
+      <orderDate>2026-10-28</orderDate>
+      <status>DELIVERED</status>
+      <totalAmount>24202.08</totalAmount>
+    </Order>
+    <Order>
+      <orderId>ORD-933D7ECBBACB-0017</orderId>
+      <customerId>CUST-933D7ECBBACB-011</customerId>
       <orderDate>2026-12-11</orderDate>
-      <status>PROCESSING</status>
-      <totalAmount>2337.93</totalAmount>
-    </Order>
-    <Order>
-      <orderId>ORD-A73929DB4E9F-0008</orderId>
-      <customerId>CUST-A73929DB4E9F-002</customerId>
-      <orderDate>2026-11-25</orderDate>
-      <status>PLACED</status>
-      <totalAmount>18653.17</totalAmount>
-    </Order>
-    <Order>
-      <orderId>ORD-A73929DB4E9F-0009</orderId>
-      <customerId>CUST-A73929DB4E9F-008</customerId>
-      <orderDate>2026-12-08</orderDate>
-      <status>SHIPPED</status>
-      <totalAmount>10581.14</totalAmount>
-    </Order>
-    <Order>
-      <orderId>ORD-A73929DB4E9F-0010</orderId>
-      <customerId>CUST-A73929DB4E9F-007</customerId>
-      <orderDate>2026-11-29</orderDate>
-      <status>SHIPPED</status>
-      <totalAmount>15133.48</totalAmount>
-    </Order>
-    <Order>
-      <orderId>ORD-A73929DB4E9F-0011</orderId>
-      <customerId>CUST-A73929DB4E9F-010</customerId>
-      <orderDate>2026-12-18</orderDate>
-      <status>CANCELLED</status>
-      <totalAmount>18005.47</totalAmount>
-    </Order>
-    <Order>
-      <orderId>ORD-A73929DB4E9F-0012</orderId>
-      <customerId>CUST-A73929DB4E9F-011</customerId>
-      <orderDate>2026-11-19</orderDate>
-      <status>SHIPPED</status>
-      <totalAmount>23468.25</totalAmount>
-    </Order>
-    <Order>
-      <orderId>ORD-A73929DB4E9F-0013</orderId>
-      <customerId>CUST-A73929DB4E9F-003</customerId>
-      <orderDate>2026-12-25</orderDate>
       <status>DELIVERED</status>
-      <totalAmount>10700.26</totalAmount>
+      <totalAmount>17224.99</totalAmount>
     </Order>
     <Order>
-      <orderId>ORD-A73929DB4E9F-0014</orderId>
-      <customerId>CUST-A73929DB4E9F-001</customerId>
-      <orderDate>2026-11-28</orderDate>
+      <orderId>ORD-933D7ECBBACB-0018</orderId>
+      <customerId>CUST-933D7ECBBACB-010</customerId>
+      <orderDate>2026-12-02</orderDate>
+      <status>SHIPPED</status>
+      <totalAmount>22794.08</totalAmount>
+    </Order>
+    <Order>
+      <orderId>ORD-933D7ECBBACB-0019</orderId>
+      <customerId>CUST-933D7ECBBACB-007</customerId>
+      <orderDate>2026-11-24</orderDate>
       <status>CANCELLED</status>
-      <totalAmount>8516.91</totalAmount>
+      <totalAmount>22905.63</totalAmount>
     </Order>
     <Order>
-      <orderId>ORD-A73929DB4E9F-0015</orderId>
-      <customerId>CUST-A73929DB4E9F-004</customerId>
-      <orderDate>2026-11-28</orderDate>
-      <status>CANCELLED</status>
-      <totalAmount>16896.57</totalAmount>
-    </Order>
-    <Order>
-      <orderId>ORD-A73929DB4E9F-0016</orderId>
-      <customerId>CUST-A73929DB4E9F-010</customerId>
-      <orderDate>2026-12-26</orderDate>
+      <orderId>ORD-933D7ECBBACB-0020</orderId>
+      <customerId>CUST-933D7ECBBACB-002</customerId>
+      <orderDate>2026-11-11</orderDate>
       <status>PLACED</status>
-      <totalAmount>23526.75</totalAmount>
-    </Order>
-    <Order>
-      <orderId>ORD-A73929DB4E9F-0017</orderId>
-      <customerId>CUST-A73929DB4E9F-003</customerId>
-      <orderDate>2026-11-29</orderDate>
-      <status>DELIVERED</status>
-      <totalAmount>24735.96</totalAmount>
-    </Order>
-    <Order>
-      <orderId>ORD-A73929DB4E9F-0018</orderId>
-      <customerId>CUST-A73929DB4E9F-012</customerId>
-      <orderDate>2026-11-02</orderDate>
-      <status>PROCESSING</status>
-      <totalAmount>9353.28</totalAmount>
-    </Order>
-    <Order>
-      <orderId>ORD-A73929DB4E9F-0019</orderId>
-      <customerId>CUST-A73929DB4E9F-005</customerId>
-      <orderDate>2026-12-05</orderDate>
-      <status>PLACED</status>
-      <totalAmount>13308.22</totalAmount>
-    </Order>
-    <Order>
-      <orderId>ORD-A73929DB4E9F-0020</orderId>
-      <customerId>CUST-A73929DB4E9F-005</customerId>
-      <orderDate>2026-11-07</orderDate>
-      <status>CANCELLED</status>
-      <totalAmount>16779.77</totalAmount>
+      <totalAmount>14787.32</totalAmount>
     </Order>
   </Orders>
 </CustomerOrders>
